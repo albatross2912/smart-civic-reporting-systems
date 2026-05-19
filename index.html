@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>CivicFix - Smart Local Problem Reporting</title>
+
+  <link rel="icon" href="data:," />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- LEAFLET -->
+  <link rel="stylesheet"
+    href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+  <!-- CHART -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- LEAFLET -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+  <!-- JS -->
+  <script type="module" src="script.js" defer></script>
+
+</head>
+
+<body>
+
+  <!-- BACKGROUND -->
+  <div class="bg-blur blur1"></div>
+  <div class="bg-blur blur2"></div>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+
+    <div class="logo">
+      🏙️ CivicFix
+    </div>
+
+    <nav>
+
+      <button id="homeBtn">
+        Home
+      </button>
+
+      <button id="reportNavBtn" class="hidden">
+        Report
+      </button>
+
+      <button id="dashboardNavBtn" class="hidden">
+        Dashboard
+      </button>
+
+      <button id="adminNavBtn" class="hidden">
+        Admin
+      </button>
+
+      <button id="logoutBtn" class="hidden">
+        Logout
+      </button>
+
+    </nav>
+
+  </header>
+
+  <!-- HOME -->
+  <section id="homeSection" class="section active">
+
+    <div class="hero">
+
+      <div class="hero-content">
+
+        <div class="hero-badge">
+          🚀 Smart Civic Technology
+        </div>
+
+        <h1>
+          Report Local Problems
+          <span>Smartly</span>
+        </h1>
+
+        <p>
+          CivicFix helps citizens report garbage, road damage,
+          water leakage, drainage problems, street light issues,
+          and other public problems with live location and image proof.
+        </p>
+
+        <button id="startBtn" class="primary-btn">
+          Get Started
+        </button>
+
+      </div>
+
+      <div class="hero-image">
+
+        <div class="floating-card card1">
+          📍 Live Location
+        </div>
+
+        <div class="floating-card card2">
+          📸 Image Upload
+        </div>
+
+        <div class="floating-card card3">
+          📊 Admin Analytics
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- FEATURES -->
+    <div class="features">
+
+      <div class="feature-card">
+        <div class="feature-icon">📍</div>
+        <h3>Live Location</h3>
+        <p>
+          Automatically detect exact user location.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📸</div>
+        <h3>Image Upload</h3>
+        <p>
+          Upload real image proof of problems.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🗺️</div>
+        <h3>Map Tracking</h3>
+        <p>
+          Track all reports using interactive maps.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>Analytics Dashboard</h3>
+        <p>
+          Powerful admin analytics and report management.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>Real-time Updates</h3>
+        <p>
+          Get instant updates for all reports.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🔐</div>
+        <h3>Secure Authentication</h3>
+        <p>
+          Firebase authentication for secure access.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- AUTH -->
+  <section id="authSection" class="section">
+
+    <div class="auth-card">
+
+      <h2>Login / Signup</h2>
+
+      <p class="auth-subtitle">
+        Join CivicFix and improve your city.
+      </p>
+
+      <input type="email"
+        id="email"
+        placeholder="Enter email" />
+
+      <input type="password"
+        id="password"
+        placeholder="Enter password" />
+
+      <button id="loginBtn"
+        class="primary-btn">
+        Login
+      </button>
+
+      <button id="signupBtn"
+        class="secondary-btn">
+        Signup
+      </button>
+
+      <p id="authMsg"></p>
+
+    </div>
+
+  </section>
+
+  <!-- REPORT -->
+  <section id="reportSection" class="section">
+
+    <div class="form-card">
+
+      <h2>Report Local Problem</h2>
+
+      <p class="form-subtitle">
+        Help improve your city by reporting issues.
+      </p>
+
+      <select id="category">
+
+        <option value="">
+          Select Category
+        </option>
+
+        <option>Garbage</option>
+        <option>Road Damage</option>
+        <option>Water Leakage</option>
+        <option>Street Light</option>
+        <option>Drainage</option>
+        <option>Stray Animal</option>
+        <option>Electricity Issue</option>
+        <option>Other</option>
+
+      </select>
+
+      <textarea
+        id="description"
+        placeholder="Describe the issue..."
+      ></textarea>
+
+      <input type="file"
+        id="imageInput"
+        accept="image/*" />
+
+      <button id="locationBtn"
+        class="secondary-btn">
+        📍 Detect Location
+      </button>
+
+      <div id="map"></div>
+
+      <button id="submitBtn"
+        class="primary-btn">
+        Submit Report
+      </button>
+
+      <p id="reportMsg"></p>
+
+    </div>
+
+  </section>
+
+  <!-- USER DASHBOARD -->
+  <section id="dashboardSection"
+    class="section">
+
+    <div class="dashboard-header">
+
+      <h2 class="section-title">
+        My Reports
+      </h2>
+
+      <p>
+        View and track all your submitted reports.
+      </p>
+
+    </div>
+
+    <div id="userReports"
+      class="report-grid"></div>
+
+  </section>
+
+  <!-- ADMIN -->
+  <section id="adminSection"
+    class="section">
+
+    <div class="dashboard-header">
+
+      <h2 class="section-title">
+        Admin Dashboard
+      </h2>
+
+      <p>
+        Manage all local reports and analytics.
+      </p>
+
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-grid">
+
+      <div class="stat-card">
+        <div class="stat-icon">📁</div>
+        <h3>Total</h3>
+        <span id="totalCount">0</span>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">⏳</div>
+        <h3>Pending</h3>
+        <span id="pendingCount">0</span>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">⚡</div>
+        <h3>Progress</h3>
+        <span id="progressCount">0</span>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">✅</div>
+        <h3>Resolved</h3>
+        <span id="resolvedCount">0</span>
+      </div>
+
+    </div>
+
+    <!-- FILTERS -->
+    <div class="filters">
+
+      <select id="statusFilter">
+
+        <option value="All">
+          All Status
+        </option>
+
+        <option value="Pending">
+          Pending
+        </option>
+
+        <option value="In Progress">
+          In Progress
+        </option>
+
+        <option value="Resolved">
+          Resolved
+        </option>
+
+      </select>
+
+      <select id="categoryFilter">
+
+        <option value="All">
+          All Categories
+        </option>
+
+        <option>Garbage</option>
+        <option>Road Damage</option>
+        <option>Water Leakage</option>
+        <option>Street Light</option>
+        <option>Drainage</option>
+        <option>Stray Animal</option>
+        <option>Electricity Issue</option>
+        <option>Other</option>
+
+      </select>
+
+    </div>
+
+    <!-- MAP -->
+    <div id="adminMap"></div>
+
+    <!-- CHART -->
+    <div class="chart-box">
+      <canvas id="statusChart"></canvas>
+    </div>
+
+    <!-- REPORTS -->
+    <div id="adminReports"
+      class="report-grid"></div>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+
+    <h3>
+      🏙️ CivicFix
+    </h3>
+
+    <p>
+      Smart Local Problem Reporting System
+    </p>
+
+  </footer>
+
+</body>
+
+</html>
